@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la \"D:\\projects\\node-telegram-bot-api\\test\"\" | grep \".js \")",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(npx tsc:*)",
+      "Bash(npm install)",
+      "Bash(npm run build:*)",
+      "Bash(ls:*)",
+      "Bash(npm test:*)",
+      "Bash(TEST_TELEGRAM_TOKEN=8404171031:AAFHsu0s5l9XPrSgWpC0b2dG8bfefXPWufQ TEST_USER_ID=5222281747 npm test:*)",
+      "Bash(git remote set-url:*)",
+      "Bash(git push:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nrefactor: migrate to TypeScript with ESM-only support\n\n- Convert entire codebase from JavaScript to TypeScript\n- Require Node.js 18+ (drop older versions)\n- ESM-only module (remove CommonJS support)\n- Built-in TypeScript type definitions (replace @types/node-telegram-bot-api)\n- Replace @cypress/request-promise with native fetch API\n- Replace Mocha with Vitest for testing\n- Split 3800+ line telegram.js into modular methods/* files\n- Update README with new repo URL and TypeScript examples\n- Add CLAUDE.md for Claude Code guidance\n\n🤖 Generated with [Claude Code](https://claude.ai/claude-code)\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n)\")"
+    ]
+  }
+}

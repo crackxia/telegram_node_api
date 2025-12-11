@@ -1,21 +1,21 @@
-# lcov
-coverage/
-*.log
-.package.json
-
-# artifacts & source
-README.hbs
-output.md
-output/
+# Source and config
+src/
 test/
 examples/
-lib-doc/
+coverage/
 
-# dotfiles
+# Config files
+tsconfig.json
+tsconfig.build.json
+eslint.config.js
+vitest.config.ts
+
+# Dotfiles
 .travis.yml
-.eslintrc
-.eslintignore
 .editorconfig
-.babelrc
 .gitignore
-.git
+.git/
+
+# Build artifacts
+*.log
+.env

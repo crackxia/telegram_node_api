@@ -1,10 +1,7 @@
-node_modules
+node_modules/
+dist/
 coverage/
 npm-debug.log
-.package.json
-package-lock.json
-output.md
-output/
-lib/
-lib-doc/
+*.log
+.env
 .DS_Store

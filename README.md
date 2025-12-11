@@ -7,7 +7,7 @@ Node.js module to interact with the official [Telegram Bot API](https://core.tel
 
 [![Bot API](https://img.shields.io/badge/Bot%20API-v.9.0-00aced.svg?style=flat-square&logo=telegram)](https://core.telegram.org/bots/api)
 [![npm package](https://img.shields.io/npm/v/node-telegram-bot-api?logo=npm&style=flat-square)](https://www.npmjs.org/package/node-telegram-bot-api)
-[![Coverage Status](https://img.shields.io/codecov/c/github/yagop/node-telegram-bot-api?style=flat-square&logo=codecov)](https://codecov.io/gh/yagop/node-telegram-bot-api)
+[![Coverage Status](https://img.shields.io/codecov/c/github/crackxia/telegram_node_api?style=flat-square&logo=codecov)](https://codecov.io/gh/crackxia/telegram_node_api)
 
 [![https://telegram.me/node_telegram_bot_api](https://img.shields.io/badge/💬%20Telegram-Channel-blue.svg?style=flat-square)](https://telegram.me/node_telegram_bot_api)
 [![https://t.me/+_IC8j_b1wSFlZTVk](https://img.shields.io/badge/💬%20Telegram-Group-blue.svg?style=flat-square)](https://t.me/+_IC8j_b1wSFlZTVk)
@@ -15,29 +15,29 @@ Node.js module to interact with the official [Telegram Bot API](https://core.tel
 
 </div>
 
+## 📦 Requirements
+
+- **Node.js 18.0.0 or higher**
+- **ESM only** (CommonJS is not supported)
+
 ## 📦 Install
 
 ```sh
 npm i node-telegram-bot-api
 ```
 
-<br/>
-
-> ✍️ **Note:** If you use Typescript you can install this package that contains type definitions for this library
->```sh
->npm install --save-dev @types/node-telegram-bot-api
->```
+> ✍️ **Note:** This package includes built-in TypeScript type definitions. You no longer need to install `@types/node-telegram-bot-api` separately.
 
 ## 🚀 Usage
 
-```js
-const TelegramBot = require('node-telegram-bot-api');
+```typescript
+import TelegramBot from 'node-telegram-bot-api';
 
 // replace the value below with the Telegram token you receive from @BotFather
 const token = 'YOUR_TELEGRAM_BOT_TOKEN';
 
 // Create a bot that uses 'polling' to fetch new updates
-const bot = new TelegramBot(token, {polling: true});
+const bot = new TelegramBot(token, { polling: true });
 
 // Matches "/echo [whatever]"
 bot.onText(/\/echo (.+)/, (msg, match) => {
@@ -46,7 +46,7 @@ bot.onText(/\/echo (.+)/, (msg, match) => {
   // of the message
 
   const chatId = msg.chat.id;
-  const resp = match[1]; // the captured "whatever"
+  const resp = match![1]; // the captured "whatever"
 
   // send back the matched "whatever" to the chat
   bot.sendMessage(chatId, resp);
@@ -61,6 +61,37 @@ bot.on('message', (msg) => {
   bot.sendMessage(chatId, 'Received your message');
 });
 ```
+
+### TypeScript Types
+
+This package exports all Telegram Bot API types. You can import them like this:
+
+```typescript
+import TelegramBot from 'node-telegram-bot-api';
+import type { Message, Update, Chat, User } from 'node-telegram-bot-api';
+
+const bot = new TelegramBot(token, { polling: true });
+
+bot.on('message', (msg: Message) => {
+  const chat: Chat = msg.chat;
+  const from: User | undefined = msg.from;
+  console.log(`Message from ${from?.first_name} in chat ${chat.id}`);
+});
+```
+
+### Migration from v0.x (CommonJS)
+
+If you're upgrading from a previous version that used CommonJS:
+
+```javascript
+// Before (CommonJS - no longer supported)
+const TelegramBot = require('node-telegram-bot-api');
+
+// After (ESM)
+import TelegramBot from 'node-telegram-bot-api';
+```
+
+Make sure your `package.json` has `"type": "module"` or use `.mjs` file extension.
 
 ## 📚 Documentation
 
@@ -104,8 +135,8 @@ Some things built using this library that might interest you:
 ## 👥 Contributors
 
 <p align="center">
-  <a href="https://github.com/yagop/node-telegram-bot-api/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=yagop/node-telegram-bot-api" />
+  <a href="https://github.com/crackxia/telegram_node_api/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=crackxia/telegram_node_api" />
   </a>
 </p>
 
@@ -115,15 +146,15 @@ Some things built using this library that might interest you:
 
 Copyright © 2019 Yago
 
-[usage]:https://github.com/yagop/node-telegram-bot-api/tree/master/doc/usage.md
-[examples]:https://github.com/yagop/node-telegram-bot-api/tree/master/examples
-[help]:https://github.com/yagop/node-telegram-bot-api/tree/master/doc/help.md
-[tutorials]:https://github.com/yagop/node-telegram-bot-api/tree/master/doc/tutorials.md
-[api-dev]:https://github.com/yagop/node-telegram-bot-api/tree/master/doc/api.md
-[api-release]:https://github.com/yagop/node-telegram-bot-api/tree/release/doc/api.md
-[api-experimental]:https://github.com/yagop/node-telegram-bot-api/tree/experimental/doc/api.md
-[contributing]:https://github.com/yagop/node-telegram-bot-api/tree/master/CONTRIBUTING.md
-[contributors]:https://github.com/yagop/node-telegram-bot-api/graphs/contributors
-[experimental]:https://github.com/yagop/node-telegram-bot-api/tree/master/doc/experimental.md
+[usage]:https://github.com/crackxia/telegram_node_api/tree/master/doc/usage.md
+[examples]:https://github.com/crackxia/telegram_node_api/tree/master/examples
+[help]:https://github.com/crackxia/telegram_node_api/tree/master/doc/help.md
+[tutorials]:https://github.com/crackxia/telegram_node_api/tree/master/doc/tutorials.md
+[api-dev]:https://github.com/crackxia/telegram_node_api/tree/master/doc/api.md
+[api-release]:https://github.com/crackxia/telegram_node_api/tree/release/doc/api.md
+[api-experimental]:https://github.com/crackxia/telegram_node_api/tree/experimental/doc/api.md
+[contributing]:https://github.com/crackxia/telegram_node_api/tree/master/CONTRIBUTING.md
+[contributors]:https://github.com/crackxia/telegram_node_api/graphs/contributors
+[experimental]:https://github.com/crackxia/telegram_node_api/tree/master/doc/experimental.md
 [tg-channel]:https://telegram.me/node_telegram_bot_api
 [tg-group]:https://t.me/+UTbprHdcw0JdZdbL
